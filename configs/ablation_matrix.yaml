@@ -1,0 +1,106 @@
+# Controlled 7-Configuration x 3-Seed Ablation Matrix for Next-User Retrieval (21 full runs)
+seeds: [42, 1024, 2026]
+
+data:
+  num_users: 2048
+  num_train_items: 24000
+  num_val_items: 3000
+  num_test_items: 4000
+  seq_len: 12
+  latent_dim: 32
+  user_feat_dim: 32
+  content_dense_dim: 32
+  num_categories: 32
+  num_subcategories: 128
+  num_tags: 256
+  tags_per_item: 4
+  num_creator_tiers: 8
+  num_duration_buckets: 8
+  num_exposed_negatives: 8
+  hard_neg_ratio: 0.75
+  prefix_signal_weight: 0.85
+  nuance_weight: 0.85
+  drift_strength: 0.65
+  momentum_feedback_weight: 0.40
+  sampling_temp: 0.028
+  content_noise_std: 0.12
+  user_feat_noise_std: 0.02
+  data_seed: 2026
+
+base_model:
+  d_model: 256
+  n_heads: 8
+  n_enc_layers: 3
+  n_dec_layers: 4
+  d_ff: 1024
+  dropout: 0.12
+  user_emb_dim: 64
+  use_prefix: true
+  use_seq_uid: true
+  causal_mask: true
+  stop_grad: true
+
+base_loss:
+  lambda_infonce: 1.0
+  lambda_bce: 1.2
+  lambda_uid_reg: 2.0
+  infonce_temp: 0.07
+  num_inbatch_neg_cap: 1024
+  all_gather_negatives: false
+  bce_pos_weight: 3.0
+
+train:
+  epochs: 24
+  batch_size: 256
+  eval_batch_size: 256
+  lr: 0.001
+  weight_decay: 0.015
+  warmup_ratio: 0.08
+  grad_clip: 1.0
+  bf16: true
+  compile_model: false
+  num_workers: 2
+  eval_every: 4
+  topk_list: [1, 5, 10, 20]
+
+configurations:
+  - name: full_model
+    description: "Full NUR (Prefix + Seq UID + InfoNCE + Exposure BCE + UID Reg + Stop-Grad + Causal)"
+    model_overrides: {}
+    loss_overrides: {}
+
+  - name: no_prefix
+    description: "Mask Content Prefix attributes (Seq UID only)"
+    model_overrides:
+      use_prefix: false
+    loss_overrides: {}
+
+  - name: no_seq_uid
+    description: "Mask Sequential UID history (Content Prefix only)"
+    model_overrides:
+      use_seq_uid: false
+    loss_overrides: {}
+
+  - name: no_infonce
+    description: "Remove InfoNCE contrastive loss (Exposure BCE + UID Reg only)"
+    model_overrides: {}
+    loss_overrides:
+      lambda_infonce: 0.0
+
+  - name: no_bce
+    description: "Remove Exposure-Interaction BCE loss (InfoNCE + UID Reg only)"
+    model_overrides: {}
+    loss_overrides:
+      lambda_bce: 0.0
+
+  - name: no_uid_reg
+    description: "Remove Position-wise UID Regression loss (InfoNCE + Exposure BCE only)"
+    model_overrides: {}
+    loss_overrides:
+      lambda_uid_reg: 0.0
+
+  - name: no_stop_grad
+    description: "Remove Stop-Gradient on target user embeddings (tests collapse)"
+    model_overrides:
+      stop_grad: false
+    loss_overrides: {}

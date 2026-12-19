@@ -1,0 +1,19 @@
+# High-Scale Multi-GPU DDP + Cross-GPU All-Gather InfoNCE + 1M-User Retrieval Stress Config
+num_users: 1000000
+num_items: 262144
+seq_len: 32
+user_feat_dim: 64
+content_dense_dim: 64
+user_emb_dim: 256
+d_model: 768
+n_heads: 12
+n_enc_layers: 6
+n_dec_layers: 6
+d_ff: 3072
+dropout: 0.1
+per_gpu_batch_size: 512
+warmup_steps: 8
+measure_steps: 25
+infonce_neg_cap: 8192
+retrieval_batch_sizes: [1, 16, 64, 256, 1024]
+retrieval_topk: 50
