@@ -1,17 +1,15 @@
 """Joint Multi-Task Loss for Next-User Retrieval.
 
-Combines three complementary objectives:
-  1. InfoNCE Contrastive Loss (with optional multi-GPU DDP all-gather negatives & false-negative masking)
-  2. Exposure-Interaction BCE Loss (discriminates positive engagements vs. hard/random exposed negatives)
+Combines three complementary objectives (plus optional short-drama / IAA value weighting):
+  1. InfoNCE Contrastive Loss (with DDP all-gather negatives, false-negative masking, & optional value weights)
+  2. Exposure-Interaction BCE Loss (discriminates positive engagements vs. real/hard exposed negatives)
   3. Position-wise UID Regression Loss (SmoothL1 + cosine alignment at every causal decoding step t)
-
-Consumes `target_vecs` and `exposure_logits` produced inside `NURTransformer.forward()` so
-multi-GPU PyTorch DDP executes 100% of parameter graphs inside `DDP.forward()`.
+  4. Optional High-Value Engagement Auxiliary BCE Loss (deep completion / like / follow prediction)
 """
 
 from __future__ import annotations
 
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 import torch
 import torch.distributed as dist
@@ -52,6 +50,7 @@ class NURJointLoss(nn.Module):
         pred_vecs: torch.Tensor,
         target_vecs: torch.Tensor,
         pos_uids: torch.Tensor,
+        sample_weights: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
         q = pred_vecs.reshape(-1, pred_vecs.size(-1)).float()
         k_local = target_vecs.reshape(-1, target_vecs.size(-1)).float()
@@ -75,34 +74,51 @@ class NURJointLoss(nn.Module):
             neg_logits = neg_logits.masked_fill(false_neg, -1e9)
             logits = torch.cat([pos_logits, neg_logits], dim=1)
             labels = torch.zeros(N, dtype=torch.long, device=q.device)
-            return F.cross_entropy(logits, labels)
+            per_pos = F.cross_entropy(logits, labels, reduction="none")
+        else:
+            logits = (q @ all_k.t()) / self.cfg.infonce_temp
+            pos_indices = torch.arange(N, device=q.device) + rank * N
+            pos_mask = torch.zeros_like(logits, dtype=torch.bool)
+            pos_mask.scatter_(1, pos_indices.unsqueeze(1), True)
+            same_uid = u_local.unsqueeze(1) == all_u.unsqueeze(0)
+            logits = logits.masked_fill(same_uid & (~pos_mask), -1e9)
+            per_pos = F.cross_entropy(logits, pos_indices, reduction="none")
 
-        logits = (q @ all_k.t()) / self.cfg.infonce_temp
-        pos_indices = torch.arange(N, device=q.device) + rank * N
-        pos_mask = torch.zeros_like(logits, dtype=torch.bool)
-        pos_mask.scatter_(1, pos_indices.unsqueeze(1), True)
-        same_uid = u_local.unsqueeze(1) == all_u.unsqueeze(0)
-        logits = logits.masked_fill(same_uid & (~pos_mask), -1e9)
-        return F.cross_entropy(logits, pos_indices)
+        if sample_weights is not None:
+            w = sample_weights.reshape(-1).float()
+            return (per_pos * w).sum() / w.sum().clamp_min(1e-6)
+        return per_pos.mean()
 
-    def _compute_exposure_bce(self, exposure_logits: torch.Tensor) -> torch.Tensor:
+    def _compute_exposure_bce(
+        self,
+        exposure_logits: torch.Tensor,
+        sample_weights: Optional[torch.Tensor] = None,
+    ) -> torch.Tensor:
         logits = exposure_logits.float()
         targets = torch.zeros_like(logits)
         targets[..., 0] = 1.0
         weights = torch.ones_like(logits)
         weights[..., 0] = self.cfg.bce_pos_weight
+        if sample_weights is not None:
+            sw = sample_weights.float().unsqueeze(-1)
+            weights = weights * (sw / sw.mean().clamp_min(1e-6))
         return F.binary_cross_entropy_with_logits(logits, targets, weight=weights)
 
     def _compute_uid_regression(
         self,
         pred_vecs: torch.Tensor,
         target_vecs: torch.Tensor,
+        sample_weights: Optional[torch.Tensor] = None,
     ) -> torch.Tensor:
         p = pred_vecs.float()
         t = target_vecs.float()
-        smooth_l1 = F.smooth_l1_loss(p, t, beta=0.15)
-        cos_loss = (1.0 - (p * t).sum(dim=-1)).mean()
-        return smooth_l1 + cos_loss
+        smooth_l1 = F.smooth_l1_loss(p, t, beta=0.15, reduction="none").mean(dim=-1)
+        cos_loss = 1.0 - (p * t).sum(dim=-1)
+        per_pos = smooth_l1 + cos_loss
+        if sample_weights is not None:
+            w = sample_weights.float()
+            return (per_pos * w).sum() / w.sum().clamp_min(1e-6)
+        return per_pos.mean()
 
     def forward(
         self,
@@ -116,29 +132,61 @@ class NURJointLoss(nn.Module):
             target_vecs = target_vecs.detach()
         pos_uids = batch["pos_user_seq"]
 
+        sample_weights = (
+            batch.get("engagement_weight") if self.cfg.use_value_weights else None
+        )
+
         total_loss = pred_vecs.new_zeros((), dtype=torch.float32)
 
         if self.cfg.lambda_infonce > 0.0:
-            loss_infonce = self._compute_infonce(pred_vecs, target_vecs, pos_uids)
+            loss_infonce = self._compute_infonce(
+                pred_vecs, target_vecs, pos_uids, sample_weights=sample_weights
+            )
             total_loss = total_loss + self.cfg.lambda_infonce * loss_infonce
         else:
             with torch.no_grad():
-                loss_infonce = self._compute_infonce(pred_vecs, target_vecs, pos_uids)
+                loss_infonce = self._compute_infonce(
+                    pred_vecs, target_vecs, pos_uids, sample_weights=sample_weights
+                )
 
-        exposure_logits = outputs["exposure_logits"]
-        if self.cfg.lambda_bce > 0.0:
-            loss_bce = self._compute_exposure_bce(exposure_logits)
-            total_loss = total_loss + self.cfg.lambda_bce * loss_bce
+        if "exposure_logits" in outputs:
+            exposure_logits = outputs["exposure_logits"]
+            if self.cfg.lambda_bce > 0.0:
+                loss_bce = self._compute_exposure_bce(
+                    exposure_logits, sample_weights=sample_weights
+                )
+                total_loss = total_loss + self.cfg.lambda_bce * loss_bce
+            else:
+                with torch.no_grad():
+                    loss_bce = self._compute_exposure_bce(
+                        exposure_logits, sample_weights=sample_weights
+                    )
         else:
-            with torch.no_grad():
-                loss_bce = self._compute_exposure_bce(exposure_logits)
+            loss_bce = pred_vecs.new_zeros((), dtype=torch.float32)
 
         if self.cfg.lambda_uid_reg > 0.0:
-            loss_uid_reg = self._compute_uid_regression(pred_vecs, target_vecs)
+            loss_uid_reg = self._compute_uid_regression(
+                pred_vecs, target_vecs, sample_weights=sample_weights
+            )
             total_loss = total_loss + self.cfg.lambda_uid_reg * loss_uid_reg
         else:
             with torch.no_grad():
-                loss_uid_reg = self._compute_uid_regression(pred_vecs, target_vecs)
+                loss_uid_reg = self._compute_uid_regression(
+                    pred_vecs, target_vecs, sample_weights=sample_weights
+                )
+
+        if (
+            self.cfg.lambda_value_head > 0.0
+            and "value_logits" in outputs
+            and "high_value_label" in batch
+        ):
+            loss_value = F.binary_cross_entropy_with_logits(
+                outputs["value_logits"].float(),
+                batch["high_value_label"].float(),
+            )
+            total_loss = total_loss + self.cfg.lambda_value_head * loss_value
+        else:
+            loss_value = pred_vecs.new_zeros((), dtype=torch.float32)
 
         with torch.no_grad():
             pos_cos = (pred_vecs.float() * target_vecs.float()).sum(dim=-1).mean()
@@ -148,5 +196,6 @@ class NURJointLoss(nn.Module):
             "loss_infonce": loss_infonce.detach(),
             "loss_bce": loss_bce.detach(),
             "loss_uid_reg": loss_uid_reg.detach(),
+            "loss_value": loss_value.detach(),
             "pos_cos_sim": pos_cos.detach(),
         }

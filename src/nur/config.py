@@ -46,10 +46,14 @@ class ModelConfig:
     user_emb_dim: int = 128
     use_prefix: bool = True
     use_seq_uid: bool = True
+    use_seq_uid_table: bool = True
     causal_mask: bool = True
     stop_grad: bool = True
     ema_decay: float = 0.995
     use_ema_target: bool = False  # Direct stop-grad on target branch by default
+    # Track D: Engagement-Aware / Value-Weighted NUR (short-drama IAA alignment)
+    use_engagement_tier: bool = False
+    num_engagement_tiers: int = 3
 
 
 @dataclass
@@ -61,6 +65,9 @@ class LossConfig:
     num_inbatch_neg_cap: int = 1024
     all_gather_negatives: bool = True
     bce_pos_weight: float = 2.0
+    # Track D: Value-weighted retrieval & high-value engagement auxiliary head
+    use_value_weights: bool = False
+    lambda_value_head: float = 0.0
 
 
 @dataclass

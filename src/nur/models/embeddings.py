@@ -103,11 +103,13 @@ class UserRepresentationTower(nn.Module):
         d_model: int,
         dropout: float = 0.1,
         user_features: Optional[torch.Tensor] = None,
+        use_seq_uid_table: bool = True,
     ) -> None:
         super().__init__()
         self.num_users = num_users
         self.user_feat_dim = user_feat_dim
         self.user_emb_dim = user_emb_dim
+        self.use_seq_uid_table = use_seq_uid_table
 
         if user_features is None:
             feat_buf = F.normalize(torch.randn(num_users, user_feat_dim), dim=-1)
@@ -172,6 +174,9 @@ class UserRepresentationTower(nn.Module):
         """Compute Sequential UID embeddings [..., d_model] fed into Transformer Decoder."""
         feats = self.user_features[user_ids].to(self.feat_proj.weight.dtype)
         tgt_detached = self.get_target_vectors(user_ids, stop_grad=True)
-        uid_res = self.seq_uid_drop(self.seq_uid_emb(user_ids))
+        if self.use_seq_uid_table:
+            uid_res = self.seq_uid_drop(self.seq_uid_emb(user_ids))
+        else:
+            uid_res = torch.zeros((*user_ids.shape, self.seq_uid_emb.embedding_dim), device=feats.device, dtype=feats.dtype)
         combined = torch.cat([tgt_detached, feats, uid_res], dim=-1)
         return self.seq_input_proj(combined)

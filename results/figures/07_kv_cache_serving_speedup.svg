@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="470" viewBox="0 0 1320 470">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#1a202c}.title{font-size:17.5px;font-weight:700}.sub{font-size:13.5px;font-weight:700}.axis{font-size:10.5px;fill:#4a5568}.val{font-size:9.5px;font-weight:700}.leg{font-size:11px;fill:#2d3748}</style>
+<text x="660" y="29" text-anchor="middle" class="title">Track D: O(1) Incremental KV-Cache Online Cold-Start Serving (NVIDIA H100 80GB HBM3 · 390M Params · Exact Match &lt;1e-4)</text>
+<text x="352.0" y="63" text-anchor="middle" class="sub">A. Per-Event Decode Latency P50 (B = 256, Sequence Length L = 1..64)</text>
+<line x1="72" y1="387.0" x2="632" y2="387.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="64" y="391.0" text-anchor="end" class="axis">0.0ms</text>
+<line x1="72" y1="326.0" x2="632" y2="326.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="64" y="330.0" text-anchor="end" class="axis">3.1ms</text>
+<line x1="72" y1="265.0" x2="632" y2="265.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="64" y="269.0" text-anchor="end" class="axis">6.2ms</text>
+<line x1="72" y1="204.0" x2="632" y2="204.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="64" y="208.0" text-anchor="end" class="axis">9.3ms</text>
+<line x1="72" y1="143.0" x2="632" y2="143.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="64" y="147.0" text-anchor="end" class="axis">12.4ms</text>
+<line x1="72" y1="82.0" x2="632" y2="82.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="64" y="86.0" text-anchor="end" class="axis">15.5ms</text>
+<line x1="72" y1="82" x2="72" y2="387" stroke="#4a5568" stroke-width="1.2"/>
+<line x1="72" y1="387" x2="632" y2="387" stroke="#4a5568" stroke-width="1.2"/>
+<rect x="90.7" y="247.7" width="26" height="139.3" rx="2.5" fill="#a0aec0"/>
+<rect x="120.7" y="328.4" width="26" height="58.6" rx="2.5" fill="#1b9e77"/>
+<text x="103.7" y="243.7" text-anchor="middle" class="val" style="fill:#4a5568">7.08</text>
+<text x="133.7" y="313.4" text-anchor="middle" class="val" style="fill:#0f6b4e">2.98</text>
+<text x="133.7" y="324.4" text-anchor="middle" class="axis" style="fill:#0f6b4e;font-weight:700">(2.38×)</text>
+<text x="118.7" y="405" text-anchor="middle" class="axis">L=1</text>
+<rect x="184.0" y="230.6" width="26" height="156.4" rx="2.5" fill="#a0aec0"/>
+<rect x="214.0" y="316.4" width="26" height="70.6" rx="2.5" fill="#1b9e77"/>
+<text x="197.0" y="226.6" text-anchor="middle" class="val" style="fill:#4a5568">7.95</text>
+<text x="227.0" y="301.4" text-anchor="middle" class="val" style="fill:#0f6b4e">3.59</text>
+<text x="227.0" y="312.4" text-anchor="middle" class="axis" style="fill:#0f6b4e;font-weight:700">(2.21×)</text>
+<text x="212.0" y="405" text-anchor="middle" class="axis">L=4</text>
+<rect x="277.3" y="229.3" width="26" height="157.7" rx="2.5" fill="#a0aec0"/>
+<rect x="307.3" y="316.2" width="26" height="70.8" rx="2.5" fill="#1b9e77"/>
+<text x="290.3" y="225.3" text-anchor="middle" class="val" style="fill:#4a5568">8.01</text>
+<text x="320.3" y="301.2" text-anchor="middle" class="val" style="fill:#0f6b4e">3.60</text>
+<text x="320.3" y="312.2" text-anchor="middle" class="axis" style="fill:#0f6b4e;font-weight:700">(2.23×)</text>
+<text x="305.3" y="405" text-anchor="middle" class="axis">L=8</text>
+<rect x="370.7" y="228.5" width="26" height="158.5" rx="2.5" fill="#a0aec0"/>
+<rect x="400.7" y="314.5" width="26" height="72.5" rx="2.5" fill="#1b9e77"/>
+<text x="383.7" y="224.5" text-anchor="middle" class="val" style="fill:#4a5568">8.05</text>
+<text x="413.7" y="299.5" text-anchor="middle" class="val" style="fill:#0f6b4e">3.69</text>
+<text x="413.7" y="310.5" text-anchor="middle" class="axis" style="fill:#0f6b4e;font-weight:700">(2.19×)</text>
+<text x="398.7" y="405" text-anchor="middle" class="axis">L=16</text>
+<rect x="464.0" y="218.4" width="26" height="168.6" rx="2.5" fill="#a0aec0"/>
+<rect x="494.0" y="316.2" width="26" height="70.8" rx="2.5" fill="#1b9e77"/>
+<text x="477.0" y="214.4" text-anchor="middle" class="val" style="fill:#4a5568">8.57</text>
+<text x="507.0" y="301.2" text-anchor="middle" class="val" style="fill:#0f6b4e">3.60</text>
+<text x="507.0" y="312.2" text-anchor="middle" class="axis" style="fill:#0f6b4e;font-weight:700">(2.38×)</text>
+<text x="492.0" y="405" text-anchor="middle" class="axis">L=32</text>
+<rect x="557.3" y="145.6" width="26" height="241.4" rx="2.5" fill="#a0aec0"/>
+<rect x="587.3" y="314.7" width="26" height="72.3" rx="2.5" fill="#1b9e77"/>
+<text x="570.3" y="141.6" text-anchor="middle" class="val" style="fill:#4a5568">12.27</text>
+<text x="600.3" y="299.7" text-anchor="middle" class="val" style="fill:#0f6b4e">3.67</text>
+<text x="600.3" y="310.7" text-anchor="middle" class="axis" style="fill:#0f6b4e;font-weight:700">(3.34×)</text>
+<text x="585.3" y="405" text-anchor="middle" class="axis">L=64</text>
+<rect x="86" y="92" width="12" height="12" rx="2" fill="#a0aec0"/><text x="104" y="102" class="leg">Full-Sequence Recompute P50 (ms)</text>
+<rect x="86" y="110" width="12" height="12" rx="2" fill="#1b9e77"/><text x="104" y="120" class="leg">O(1) Incremental KV-Cache Step P50 (ms)</text>
+<text x="990.0" y="63" text-anchor="middle" class="sub">B. 32-Step Streaming Cold-Start Ramp-Up + 1M-User Top-50 (Total ms)</text>
+<line x1="720" y1="387.0" x2="1260" y2="387.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="712" y="391.0" text-anchor="end" class="axis">0ms</text>
+<line x1="720" y1="326.0" x2="1260" y2="326.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="712" y="330.0" text-anchor="end" class="axis">54ms</text>
+<line x1="720" y1="265.0" x2="1260" y2="265.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="712" y="269.0" text-anchor="end" class="axis">108ms</text>
+<line x1="720" y1="204.0" x2="1260" y2="204.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="712" y="208.0" text-anchor="end" class="axis">162ms</text>
+<line x1="720" y1="143.0" x2="1260" y2="143.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="712" y="147.0" text-anchor="end" class="axis">216ms</text>
+<line x1="720" y1="82.0" x2="1260" y2="82.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="712" y="86.0" text-anchor="end" class="axis">270ms</text>
+<line x1="720" y1="82" x2="720" y2="387" stroke="#4a5568" stroke-width="1.2"/>
+<line x1="720" y1="387" x2="1260" y2="387" stroke="#4a5568" stroke-width="1.2"/>
+<rect x="762.0" y="176.2" width="44" height="210.8" rx="3" fill="#718096"/>
+<rect x="814.0" y="272.0" width="44" height="115.0" rx="3" fill="#2b6cb0"/>
+<text x="784.0" y="171.2" text-anchor="middle" class="val" style="fill:#4a5568">186.6ms</text>
+<text x="836.0" y="256.0" text-anchor="middle" class="val" style="fill:#1a365d">101.8ms</text>
+<text x="836.0" y="268.0" text-anchor="middle" class="axis" style="fill:#1a365d;font-weight:700">(1.83×)</text>
+<text x="810.0" y="405" text-anchor="middle" class="axis">B=1 (3.18ms/ev)</text>
+<rect x="942.0" y="140.9" width="44" height="246.1" rx="3" fill="#718096"/>
+<rect x="994.0" y="270.9" width="44" height="116.1" rx="3" fill="#2b6cb0"/>
+<text x="964.0" y="135.9" text-anchor="middle" class="val" style="fill:#4a5568">217.9ms</text>
+<text x="1016.0" y="254.9" text-anchor="middle" class="val" style="fill:#1a365d">102.8ms</text>
+<text x="1016.0" y="266.9" text-anchor="middle" class="axis" style="fill:#1a365d;font-weight:700">(2.12×)</text>
+<text x="990.0" y="405" text-anchor="middle" class="axis">B=16 (3.21ms/ev)</text>
+<rect x="1122.0" y="141.0" width="44" height="246.0" rx="3" fill="#718096"/>
+<rect x="1174.0" y="269.7" width="44" height="117.3" rx="3" fill="#2b6cb0"/>
+<text x="1144.0" y="136.0" text-anchor="middle" class="val" style="fill:#4a5568">217.8ms</text>
+<text x="1196.0" y="253.7" text-anchor="middle" class="val" style="fill:#1a365d">103.9ms</text>
+<text x="1196.0" y="265.7" text-anchor="middle" class="axis" style="fill:#1a365d;font-weight:700">(2.10×)</text>
+<text x="1170.0" y="405" text-anchor="middle" class="axis">B=64 (3.25ms/ev)</text>
+<rect x="734" y="92" width="12" height="12" rx="2" fill="#718096"/><text x="752" y="102" class="leg">Full Recompute 32 Steps + 1M Exact Top-50</text>
+<rect x="734" y="110" width="12" height="12" rx="2" fill="#2b6cb0"/><text x="752" y="120" class="leg">Incremental KV-Cache 32 Steps + 1M Exact Top-50</text>
+<text x="660" y="456" text-anchor="middle" class="axis">Numerical Equivalence Verified (L=32, FP32): max|diff| = 1.56e-07, cosine = 1.000000 | Precomputed Cross-Attn K/V + Causal Self-Attn K/V Cache</text>
+</svg>

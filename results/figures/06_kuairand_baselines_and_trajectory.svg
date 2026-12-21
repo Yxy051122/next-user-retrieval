@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="510" viewBox="0 0 1360 510">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#1a202c}.title{font-size:17.5px;font-weight:700}.sub{font-size:13.5px;font-weight:700}.axis{font-size:10.5px;fill:#4a5568}.val{font-size:9px;font-weight:700}.leg{font-size:11px;fill:#2d3748}</style>
+<text x="680" y="29" text-anchor="middle" class="title">Track C &amp; D: Real Short-Video Cold-Start Benchmark on KuaiRand-Pure (27,285 Users · 1,099 Unseen Test Videos · 3 Seeds)</text>
+<text x="393.0" y="66" text-anchor="middle" class="sub">A. Full-Catalog Recall@50 (%) Across Baselines &amp; Cold-Start Regimes</text>
+<line x1="68" y1="411.0" x2="718" y2="411.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="415.0" text-anchor="end" class="axis">0.0%</text>
+<line x1="68" y1="346.0" x2="718" y2="346.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="350.0" text-anchor="end" class="axis">1.8%</text>
+<line x1="68" y1="281.0" x2="718" y2="281.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="285.0" text-anchor="end" class="axis">3.6%</text>
+<line x1="68" y1="216.0" x2="718" y2="216.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="220.0" text-anchor="end" class="axis">5.4%</text>
+<line x1="68" y1="151.0" x2="718" y2="151.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="155.0" text-anchor="end" class="axis">7.2%</text>
+<line x1="68" y1="86.0" x2="718" y2="86.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="90.0" text-anchor="end" class="axis">9.0%</text>
+<line x1="68" y1="86" x2="68" y2="411" stroke="#4a5568" stroke-width="1.2"/>
+<line x1="68" y1="411" x2="718" y2="411" stroke="#4a5568" stroke-width="1.2"/>
+<rect x="79.6" y="353.5" width="18" height="57.5" rx="2" fill="#1f4e79"/>
+<text x="88.6" y="349.5" text-anchor="middle" class="val" style="fill:#1f4e79">1.6</text>
+<rect x="99.6" y="378.1" width="18" height="32.9" rx="2" fill="#d95f02"/>
+<rect x="119.6" y="357.5" width="18" height="53.5" rx="2" fill="#1b9e77"/>
+<text x="108.6" y="427" text-anchor="middle" class="axis">Popularity</text>
+<rect x="160.9" y="191.9" width="18" height="219.1" rx="2" fill="#1f4e79"/>
+<text x="169.9" y="187.9" text-anchor="middle" class="val" style="fill:#1f4e79">6.1</text>
+<rect x="180.9" y="378.1" width="18" height="32.9" rx="2" fill="#d95f02"/>
+<rect x="200.9" y="156.1" width="18" height="254.9" rx="2" fill="#1b9e77"/>
+<text x="189.9" y="427" text-anchor="middle" class="axis">ItemCF</text>
+<rect x="242.1" y="337.4" width="18" height="73.6" rx="2" fill="#1f4e79"/>
+<text x="251.1" y="333.4" text-anchor="middle" class="val" style="fill:#1f4e79">2.0</text>
+<rect x="262.1" y="281.8" width="18" height="129.2" rx="2" fill="#d95f02"/>
+<rect x="282.1" y="328.0" width="18" height="83.0" rx="2" fill="#1b9e77"/>
+<text x="271.1" y="427" text-anchor="middle" class="axis">Content-Only</text>
+<rect x="323.4" y="198.5" width="18" height="212.5" rx="2" fill="#1f4e79"/>
+<text x="332.4" y="194.5" text-anchor="middle" class="val" style="fill:#1f4e79">5.9</text>
+<rect x="343.4" y="275.2" width="18" height="135.8" rx="2" fill="#d95f02"/>
+<rect x="363.4" y="176.2" width="18" height="234.8" rx="2" fill="#1b9e77"/>
+<text x="352.4" y="427" text-anchor="middle" class="axis">Two-Tower</text>
+<text x="352.4" y="439" text-anchor="middle" class="axis">+MeanPool</text>
+<rect x="404.6" y="232.3" width="18" height="178.7" rx="2" fill="#1f4e79"/>
+<text x="413.6" y="228.3" text-anchor="middle" class="val" style="fill:#1f4e79">4.9</text>
+<rect x="424.6" y="407.7" width="18" height="3.3" rx="2" fill="#d95f02"/>
+<text x="433.6" y="403.7" text-anchor="middle" class="val" style="fill:#d95f02">0.1</text>
+<rect x="444.6" y="213.7" width="18" height="197.3" rx="2" fill="#1b9e77"/>
+<text x="453.6" y="209.7" text-anchor="middle" class="val" style="fill:#1b9e77">5.5</text>
+<text x="433.6" y="427" text-anchor="middle" class="axis">NUR</text>
+<text x="433.6" y="439" text-anchor="middle" class="axis">w/o Prefix</text>
+<rect x="485.9" y="198.9" width="18" height="212.1" rx="2" fill="#1f4e79"/>
+<text x="494.9" y="194.9" text-anchor="middle" class="val" style="fill:#1f4e79">5.9</text>
+<rect x="505.9" y="294.9" width="18" height="116.1" rx="2" fill="#d95f02"/>
+<rect x="525.9" y="172.8" width="18" height="238.2" rx="2" fill="#1b9e77"/>
+<text x="514.9" y="427" text-anchor="middle" class="axis">NUR</text>
+<text x="514.9" y="439" text-anchor="middle" class="axis">w/o ExpBCE</text>
+<rect x="567.1" y="209.3" width="18" height="201.7" rx="2" fill="#1f4e79"/>
+<text x="576.1" y="205.3" text-anchor="middle" class="val" style="fill:#1f4e79">5.6</text>
+<rect x="587.1" y="286.1" width="18" height="124.9" rx="2" fill="#d95f02"/>
+<text x="596.1" y="282.1" text-anchor="middle" class="val" style="fill:#d95f02">3.5</text>
+<rect x="607.1" y="187.0" width="18" height="224.0" rx="2" fill="#1b9e77"/>
+<text x="616.1" y="183.0" text-anchor="middle" class="val" style="fill:#1b9e77">6.2</text>
+<text x="596.1" y="427" text-anchor="middle" class="axis">NUR</text>
+<text x="596.1" y="439" text-anchor="middle" class="axis">(Full)</text>
+<rect x="648.4" y="200.3" width="18" height="210.7" rx="2" fill="#1f4e79"/>
+<text x="657.4" y="196.3" text-anchor="middle" class="val" style="fill:#1f4e79">5.8</text>
+<rect x="668.4" y="260.9" width="18" height="150.1" rx="2" fill="#d95f02"/>
+<text x="677.4" y="256.9" text-anchor="middle" class="val" style="fill:#d95f02">4.2</text>
+<rect x="688.4" y="173.8" width="18" height="237.2" rx="2" fill="#1b9e77"/>
+<text x="697.4" y="169.8" text-anchor="middle" class="val" style="fill:#1b9e77">6.6</text>
+<text x="677.4" y="427" text-anchor="middle" class="axis">NUR-Value</text>
+<text x="677.4" y="439" text-anchor="middle" class="axis">(IAA)</text>
+<rect x="80" y="94" width="11" height="11" rx="2" fill="#1f4e79"/><text x="96" y="103" class="leg">Overall R@50 (t=0..11)</text>
+<rect x="258" y="94" width="11" height="11" rx="2" fill="#d95f02"/><text x="274" y="103" class="leg">Zero-Inter R@50 (t=0)</text>
+<rect x="433" y="94" width="11" height="11" rx="2" fill="#1b9e77"/><text x="449" y="103" class="leg">High-Value / Long-View R@50</text>
+<text x="1050.0" y="66" text-anchor="middle" class="sub">B. Cold-Start Ramp-Up Trajectory (Recall@50 Across Steps t = 0..11)</text>
+<line x1="790" y1="411.0" x2="1310" y2="411.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="782" y="415.0" text-anchor="end" class="axis">0.0%</text>
+<line x1="790" y1="346.0" x2="1310" y2="346.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="782" y="350.0" text-anchor="end" class="axis">1.9%</text>
+<line x1="790" y1="281.0" x2="1310" y2="281.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="782" y="285.0" text-anchor="end" class="axis">3.8%</text>
+<line x1="790" y1="216.0" x2="1310" y2="216.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="782" y="220.0" text-anchor="end" class="axis">5.7%</text>
+<line x1="790" y1="151.0" x2="1310" y2="151.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="782" y="155.0" text-anchor="end" class="axis">7.6%</text>
+<line x1="790" y1="86.0" x2="1310" y2="86.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="782" y="90.0" text-anchor="end" class="axis">9.5%</text>
+<line x1="790" y1="86" x2="790" y2="411" stroke="#4a5568" stroke-width="1.2"/>
+<line x1="790" y1="411" x2="1310" y2="411" stroke="#4a5568" stroke-width="1.2"/>
+<text x="800.0" y="428" text-anchor="middle" class="axis">t=0</text>
+<text x="845.5" y="428" text-anchor="middle" class="axis">t=1</text>
+<text x="890.9" y="428" text-anchor="middle" class="axis">t=2</text>
+<text x="936.4" y="428" text-anchor="middle" class="axis">t=3</text>
+<text x="981.8" y="428" text-anchor="middle" class="axis">t=4</text>
+<text x="1027.3" y="428" text-anchor="middle" class="axis">t=5</text>
+<text x="1072.7" y="428" text-anchor="middle" class="axis">t=6</text>
+<text x="1118.2" y="428" text-anchor="middle" class="axis">t=7</text>
+<text x="1163.6" y="428" text-anchor="middle" class="axis">t=8</text>
+<text x="1209.1" y="428" text-anchor="middle" class="axis">t=9</text>
+<text x="1254.5" y="428" text-anchor="middle" class="axis">t=10</text>
+<text x="1300.0" y="428" text-anchor="middle" class="axis">t=11</text>
+<polyline fill="none" stroke="#1b9e77" stroke-width="2.6" points="800.0,268.8 845.5,202.4 890.9,207.6 936.4,181.7 981.8,203.5 1027.3,187.9 1072.7,194.1 1118.2,206.6 1163.6,209.7 1209.1,175.5 1254.5,250.2 1300.0,248.1"/>
+<circle cx="800.0" cy="268.8" r="3.2" fill="#1b9e77"/>
+<circle cx="845.5" cy="202.4" r="3.2" fill="#1b9e77"/>
+<circle cx="890.9" cy="207.6" r="3.2" fill="#1b9e77"/>
+<circle cx="936.4" cy="181.7" r="3.2" fill="#1b9e77"/>
+<circle cx="981.8" cy="203.5" r="3.2" fill="#1b9e77"/>
+<circle cx="1027.3" cy="187.9" r="3.2" fill="#1b9e77"/>
+<circle cx="1072.7" cy="194.1" r="3.2" fill="#1b9e77"/>
+<circle cx="1118.2" cy="206.6" r="3.2" fill="#1b9e77"/>
+<circle cx="1163.6" cy="209.7" r="3.2" fill="#1b9e77"/>
+<circle cx="1209.1" cy="175.5" r="3.2" fill="#1b9e77"/>
+<circle cx="1254.5" cy="250.2" r="3.2" fill="#1b9e77"/>
+<circle cx="1300.0" cy="248.1" r="3.2" fill="#1b9e77"/>
+<polyline fill="none" stroke="#1f4e79" stroke-width="2.6" points="800.0,292.7 845.5,214.9 890.9,215.9 936.4,169.2 981.8,191.0 1027.3,210.7 1072.7,218.0 1118.2,208.7 1163.6,217.0 1209.1,180.6 1254.5,253.3 1300.0,266.8"/>
+<circle cx="800.0" cy="292.7" r="3.2" fill="#1f4e79"/>
+<circle cx="845.5" cy="214.9" r="3.2" fill="#1f4e79"/>
+<circle cx="890.9" cy="215.9" r="3.2" fill="#1f4e79"/>
+<circle cx="936.4" cy="169.2" r="3.2" fill="#1f4e79"/>
+<circle cx="981.8" cy="191.0" r="3.2" fill="#1f4e79"/>
+<circle cx="1027.3" cy="210.7" r="3.2" fill="#1f4e79"/>
+<circle cx="1072.7" cy="218.0" r="3.2" fill="#1f4e79"/>
+<circle cx="1118.2" cy="208.7" r="3.2" fill="#1f4e79"/>
+<circle cx="1163.6" cy="217.0" r="3.2" fill="#1f4e79"/>
+<circle cx="1209.1" cy="180.6" r="3.2" fill="#1f4e79"/>
+<circle cx="1254.5" cy="253.3" r="3.2" fill="#1f4e79"/>
+<circle cx="1300.0" cy="266.8" r="3.2" fill="#1f4e79"/>
+<polyline fill="none" stroke="#d95f02" stroke-width="1.9" stroke-dasharray="6,3" points="800.0,282.3 845.5,224.2 890.9,235.6 936.4,176.5 981.8,193.1 1027.3,199.3 1072.7,184.8 1118.2,183.8 1163.6,201.4 1209.1,168.2 1254.5,241.9 1300.0,225.3"/>
+<circle cx="800.0" cy="282.3" r="3.2" fill="#d95f02"/>
+<circle cx="845.5" cy="224.2" r="3.2" fill="#d95f02"/>
+<circle cx="890.9" cy="235.6" r="3.2" fill="#d95f02"/>
+<circle cx="936.4" cy="176.5" r="3.2" fill="#d95f02"/>
+<circle cx="981.8" cy="193.1" r="3.2" fill="#d95f02"/>
+<circle cx="1027.3" cy="199.3" r="3.2" fill="#d95f02"/>
+<circle cx="1072.7" cy="184.8" r="3.2" fill="#d95f02"/>
+<circle cx="1118.2" cy="183.8" r="3.2" fill="#d95f02"/>
+<circle cx="1163.6" cy="201.4" r="3.2" fill="#d95f02"/>
+<circle cx="1209.1" cy="168.2" r="3.2" fill="#d95f02"/>
+<circle cx="1254.5" cy="241.9" r="3.2" fill="#d95f02"/>
+<circle cx="1300.0" cy="225.3" r="3.2" fill="#d95f02"/>
+<polyline fill="none" stroke="#805ad5" stroke-width="1.9" stroke-dasharray="4,3" points="800.0,288.6 845.5,328.0 890.9,340.4 936.4,347.7 981.8,325.9 1027.3,317.6 1072.7,346.7 1118.2,360.2 1163.6,360.2 1209.1,341.5 1254.5,369.5 1300.0,369.5"/>
+<circle cx="800.0" cy="288.6" r="3.2" fill="#805ad5"/>
+<circle cx="845.5" cy="328.0" r="3.2" fill="#805ad5"/>
+<circle cx="890.9" cy="340.4" r="3.2" fill="#805ad5"/>
+<circle cx="936.4" cy="347.7" r="3.2" fill="#805ad5"/>
+<circle cx="981.8" cy="325.9" r="3.2" fill="#805ad5"/>
+<circle cx="1027.3" cy="317.6" r="3.2" fill="#805ad5"/>
+<circle cx="1072.7" cy="346.7" r="3.2" fill="#805ad5"/>
+<circle cx="1118.2" cy="360.2" r="3.2" fill="#805ad5"/>
+<circle cx="1163.6" cy="360.2" r="3.2" fill="#805ad5"/>
+<circle cx="1209.1" cy="341.5" r="3.2" fill="#805ad5"/>
+<circle cx="1254.5" cy="369.5" r="3.2" fill="#805ad5"/>
+<circle cx="1300.0" cy="369.5" r="3.2" fill="#805ad5"/>
+<polyline fill="none" stroke="#c53030" stroke-width="1.9" stroke-dasharray="2,3" points="800.0,379.9 845.5,261.6 890.9,202.4 936.4,202.4 981.8,199.3 1027.3,165.1 1072.7,174.4 1118.2,183.8 1163.6,143.3 1209.1,143.3 1254.5,190.0 1300.0,196.2"/>
+<circle cx="800.0" cy="379.9" r="3.2" fill="#c53030"/>
+<circle cx="845.5" cy="261.6" r="3.2" fill="#c53030"/>
+<circle cx="890.9" cy="202.4" r="3.2" fill="#c53030"/>
+<circle cx="936.4" cy="202.4" r="3.2" fill="#c53030"/>
+<circle cx="981.8" cy="199.3" r="3.2" fill="#c53030"/>
+<circle cx="1027.3" cy="165.1" r="3.2" fill="#c53030"/>
+<circle cx="1072.7" cy="174.4" r="3.2" fill="#c53030"/>
+<circle cx="1118.2" cy="183.8" r="3.2" fill="#c53030"/>
+<circle cx="1163.6" cy="143.3" r="3.2" fill="#c53030"/>
+<circle cx="1209.1" cy="143.3" r="3.2" fill="#c53030"/>
+<circle cx="1254.5" cy="190.0" r="3.2" fill="#c53030"/>
+<circle cx="1300.0" cy="196.2" r="3.2" fill="#c53030"/>
+<polyline fill="none" stroke="#718096" stroke-width="1.9" stroke-dasharray="5,4" points="800.0,379.9 845.5,364.3 890.9,379.9 936.4,342.5 981.8,351.9 1027.3,367.4 1072.7,351.9 1118.2,361.2 1163.6,330.1 1209.1,358.1 1254.5,336.3 1300.0,355.0"/>
+<circle cx="800.0" cy="379.9" r="3.2" fill="#718096"/>
+<circle cx="845.5" cy="364.3" r="3.2" fill="#718096"/>
+<circle cx="890.9" cy="379.9" r="3.2" fill="#718096"/>
+<circle cx="936.4" cy="342.5" r="3.2" fill="#718096"/>
+<circle cx="981.8" cy="351.9" r="3.2" fill="#718096"/>
+<circle cx="1027.3" cy="367.4" r="3.2" fill="#718096"/>
+<circle cx="1072.7" cy="351.9" r="3.2" fill="#718096"/>
+<circle cx="1118.2" cy="361.2" r="3.2" fill="#718096"/>
+<circle cx="1163.6" cy="330.1" r="3.2" fill="#718096"/>
+<circle cx="1209.1" cy="358.1" r="3.2" fill="#718096"/>
+<circle cx="1254.5" cy="336.3" r="3.2" fill="#718096"/>
+<circle cx="1300.0" cy="355.0" r="3.2" fill="#718096"/>
+<line x1="806" y1="102" x2="826" y2="102" stroke="#1b9e77" stroke-width="2.4"/>
+<text x="832" y="106" class="leg">NUR-Value (IAA)</text>
+<line x1="1031" y1="102" x2="1051" y2="102" stroke="#1f4e79" stroke-width="2.4"/>
+<text x="1057" y="106" class="leg">NUR (Full)</text>
+<line x1="806" y1="120" x2="826" y2="120" stroke="#d95f02" stroke-width="2.4" stroke-dasharray="6,3"/>
+<text x="832" y="124" class="leg">Two-Tower + MeanPool</text>
+<line x1="1031" y1="120" x2="1051" y2="120" stroke="#805ad5" stroke-width="2.4" stroke-dasharray="4,3"/>
+<text x="1057" y="124" class="leg">Content-Only Tower</text>
+<line x1="806" y1="138" x2="826" y2="138" stroke="#c53030" stroke-width="2.4" stroke-dasharray="2,3"/>
+<text x="832" y="142" class="leg">ItemCF Co-occurrence</text>
+<line x1="1031" y1="138" x2="1051" y2="138" stroke="#718096" stroke-width="2.4" stroke-dasharray="5,4"/>
+<text x="1057" y="142" class="leg">Popularity</text>
+<text x="680" y="496" text-anchor="middle" class="axis">Real Kuaishou short-video impressions (2.62M rows) | Strictly leak-free cold-start split (video_features_statistic excluded, Train-only SVD) | Full 27,285-user exact ranking</text>
+</svg>
