@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="500" viewBox="0 0 1360 500">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>text{font-family:BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:#1a202c}.title{font-size:18px;font-weight:700}.sub{font-size:13.5px;font-weight:700}.axis{font-size:11px;fill:#4a5568}.val{font-size:9.5px;font-weight:700}.leg{font-size:11px;fill:#2d3748}</style>
+<text x="680" y="30" text-anchor="middle" class="title">Four-Generation NVIDIA Flagship GPU Scaling: A100 → H100 → H200 → B200 (390M-Param NUR, 1M User Catalog)</text>
+<rect x="240" y="44" width="13" height="13" rx="2.5" fill="#718096"/>
+<text x="259" y="55" class="leg" style="font-weight:600">A100-SXM4 80G</text>
+<rect x="465" y="44" width="13" height="13" rx="2.5" fill="#3182ce"/>
+<text x="484" y="55" class="leg" style="font-weight:600">H100 80G HBM3</text>
+<rect x="690" y="44" width="13" height="13" rx="2.5" fill="#1b9e77"/>
+<text x="709" y="55" class="leg" style="font-weight:600">H200 141G HBM3e</text>
+<rect x="915" y="44" width="13" height="13" rx="2.5" fill="#d95f02"/>
+<text x="934" y="55" class="leg" style="font-weight:600">B200 180G Blackwell</text>
+<text x="368.0" y="82" text-anchor="middle" class="sub">A. 390M-Param Training Throughput (k items/s, Steady-State P50 for Compiled 8×GPU)</text>
+<line x1="68" y1="413.0" x2="668" y2="413.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="417.0" text-anchor="end" class="axis">0k</text>
+<line x1="68" y1="358.2" x2="668" y2="358.2" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="362.2" text-anchor="end" class="axis">20k</text>
+<line x1="68" y1="303.4" x2="668" y2="303.4" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="307.4" text-anchor="end" class="axis">40k</text>
+<line x1="68" y1="248.7" x2="668" y2="248.7" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="252.7" text-anchor="end" class="axis">60k</text>
+<line x1="68" y1="193.9" x2="668" y2="193.9" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="197.9" text-anchor="end" class="axis">80k</text>
+<line x1="68" y1="139.1" x2="668" y2="139.1" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="60" y="143.1" text-anchor="end" class="axis">100k</text>
+<line x1="68" y1="98" x2="68" y2="413" stroke="#4a5568" stroke-width="1.2"/>
+<line x1="68" y1="413" x2="668" y2="413" stroke="#4a5568" stroke-width="1.2"/>
+<rect x="85.0" y="400.3" width="26" height="12.7" rx="2.5" fill="#718096"/>
+<text x="98.0" y="395.3" text-anchor="middle" class="val" style="fill:#718096">4.7k</text>
+<rect x="115.0" y="390.1" width="26" height="22.9" rx="2.5" fill="#3182ce"/>
+<text x="128.0" y="385.1" text-anchor="middle" class="val" style="fill:#3182ce">8.4k</text>
+<rect x="145.0" y="384.7" width="26" height="28.3" rx="2.5" fill="#1b9e77"/>
+<text x="158.0" y="379.7" text-anchor="middle" class="val" style="fill:#1b9e77">10.3k</text>
+<rect x="175.0" y="382.0" width="26" height="31.0" rx="2.5" fill="#d95f02"/>
+<text x="188.0" y="377.0" text-anchor="middle" class="val" style="fill:#d95f02">11.3k</text>
+<text x="188.0" y="366.0" text-anchor="middle" class="axis" style="fill:#9c4221;font-weight:700">(2.43×)</text>
+<text x="143.0" y="430" text-anchor="middle" class="axis">1×BF16</text>
+<text x="143.0" y="443" text-anchor="middle" class="axis">Eager</text>
+<rect x="235.0" y="396.1" width="26" height="16.9" rx="2.5" fill="#718096"/>
+<text x="248.0" y="391.1" text-anchor="middle" class="val" style="fill:#718096">6.2k</text>
+<rect x="265.0" y="381.6" width="26" height="31.4" rx="2.5" fill="#3182ce"/>
+<text x="278.0" y="376.6" text-anchor="middle" class="val" style="fill:#3182ce">11.5k</text>
+<rect x="295.0" y="374.6" width="26" height="38.4" rx="2.5" fill="#1b9e77"/>
+<text x="308.0" y="369.6" text-anchor="middle" class="val" style="fill:#1b9e77">14.0k</text>
+<rect x="325.0" y="365.8" width="26" height="47.2" rx="2.5" fill="#d95f02"/>
+<text x="338.0" y="360.8" text-anchor="middle" class="val" style="fill:#d95f02">17.2k</text>
+<text x="338.0" y="349.8" text-anchor="middle" class="axis" style="fill:#9c4221;font-weight:700">(2.80×)</text>
+<text x="293.0" y="430" text-anchor="middle" class="axis">1×BF16</text>
+<text x="293.0" y="443" text-anchor="middle" class="axis">Compile</text>
+<rect x="385.0" y="319.9" width="26" height="93.1" rx="2.5" fill="#718096"/>
+<text x="398.0" y="314.9" text-anchor="middle" class="val" style="fill:#718096">34.0k</text>
+<rect x="415.0" y="247.6" width="26" height="165.4" rx="2.5" fill="#3182ce"/>
+<text x="428.0" y="242.6" text-anchor="middle" class="val" style="fill:#3182ce">60.4k</text>
+<rect x="445.0" y="209.8" width="26" height="203.2" rx="2.5" fill="#1b9e77"/>
+<text x="458.0" y="204.8" text-anchor="middle" class="val" style="fill:#1b9e77">74.2k</text>
+<rect x="475.0" y="201.1" width="26" height="211.9" rx="2.5" fill="#d95f02"/>
+<text x="488.0" y="196.1" text-anchor="middle" class="val" style="fill:#d95f02">77.4k</text>
+<text x="488.0" y="185.1" text-anchor="middle" class="axis" style="fill:#9c4221;font-weight:700">(2.28×)</text>
+<text x="443.0" y="430" text-anchor="middle" class="axis">8×BF16</text>
+<text x="443.0" y="443" text-anchor="middle" class="axis">DDP Eager</text>
+<rect x="535.0" y="293.7" width="26" height="119.3" rx="2.5" fill="#718096"/>
+<text x="548.0" y="288.7" text-anchor="middle" class="val" style="fill:#718096">43.5k</text>
+<rect x="565.0" y="193.7" width="26" height="219.3" rx="2.5" fill="#3182ce"/>
+<text x="578.0" y="188.7" text-anchor="middle" class="val" style="fill:#3182ce">80.0k</text>
+<rect x="595.0" y="145.2" width="26" height="267.8" rx="2.5" fill="#1b9e77"/>
+<text x="608.0" y="140.2" text-anchor="middle" class="val" style="fill:#1b9e77">97.8k</text>
+<rect x="625.0" y="132.8" width="26" height="280.2" rx="2.5" fill="#d95f02"/>
+<text x="638.0" y="127.8" text-anchor="middle" class="val" style="fill:#d95f02">102.3k</text>
+<text x="638.0" y="116.8" text-anchor="middle" class="axis" style="fill:#9c4221;font-weight:700">(2.35×)</text>
+<text x="593.0" y="430" text-anchor="middle" class="axis">8×BF16 DDP</text>
+<text x="593.0" y="443" text-anchor="middle" class="axis">Compile (P50)</text>
+<text x="1020.0" y="82" text-anchor="middle" class="sub">B. 1M-User Exact Top-50 Serving: Throughput (B=1024) &amp; Latency (B=1)</text>
+<line x1="740" y1="413.0" x2="1300" y2="413.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="732" y="417.0" text-anchor="end" class="axis">0k/s</text>
+<line x1="740" y1="334.2" x2="1300" y2="334.2" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="732" y="338.2" text-anchor="end" class="axis">20k/s</text>
+<line x1="740" y1="255.5" x2="1300" y2="255.5" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="732" y="259.5" text-anchor="end" class="axis">40k/s</text>
+<line x1="740" y1="176.8" x2="1300" y2="176.8" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="732" y="180.8" text-anchor="end" class="axis">60k/s</text>
+<line x1="740" y1="98.0" x2="1300" y2="98.0" stroke="#e2e8f0" stroke-dasharray="4,3"/>
+<text x="732" y="102.0" text-anchor="end" class="axis">80k/s</text>
+<text x="1308" y="417.0" text-anchor="start" class="axis" style="fill:#9b2c2c">0ms</text>
+<text x="1308" y="312.0" text-anchor="start" class="axis" style="fill:#9b2c2c">6ms</text>
+<text x="1308" y="207.0" text-anchor="start" class="axis" style="fill:#9b2c2c">12ms</text>
+<text x="1308" y="102.0" text-anchor="start" class="axis" style="fill:#9b2c2c">18ms</text>
+<line x1="740" y1="98" x2="740" y2="413" stroke="#4a5568" stroke-width="1.2"/>
+<line x1="740" y1="413" x2="1300" y2="413" stroke="#4a5568" stroke-width="1.2"/>
+<line x1="1300" y1="98" x2="1300" y2="413" stroke="#9b2c2c" stroke-width="1.2"/>
+<rect x="787.0" y="291.3" width="46" height="121.7" rx="3.5" fill="#718096" fill-opacity="0.9"/>
+<text x="810.0" y="275.3" text-anchor="middle" class="val" style="fill:#718096">30.9k items/s</text>
+<text x="810.0" y="287.3" text-anchor="middle" class="axis" style="fill:#718096;font-weight:700">(1.00× A100)</text>
+<text x="810.0" y="430" text-anchor="middle" class="axis" style="font-weight:700">A100</text>
+<text x="810.0" y="443" text-anchor="middle" class="axis">ANN 0.53ms · 967GB/s</text>
+<rect x="927.0" y="165.9" width="46" height="247.1" rx="3.5" fill="#3182ce" fill-opacity="0.9"/>
+<text x="950.0" y="149.9" text-anchor="middle" class="val" style="fill:#3182ce">62.7k items/s</text>
+<text x="950.0" y="161.9" text-anchor="middle" class="axis" style="fill:#3182ce;font-weight:700">(2.03× A100)</text>
+<text x="950.0" y="430" text-anchor="middle" class="axis" style="font-weight:700">H100</text>
+<text x="950.0" y="443" text-anchor="middle" class="axis">ANN 0.30ms · 1718GB/s</text>
+<rect x="1067.0" y="159.6" width="46" height="253.4" rx="3.5" fill="#1b9e77" fill-opacity="0.9"/>
+<text x="1090.0" y="143.6" text-anchor="middle" class="val" style="fill:#1b9e77">64.4k items/s</text>
+<text x="1090.0" y="155.6" text-anchor="middle" class="axis" style="fill:#1b9e77;font-weight:700">(2.08× A100)</text>
+<text x="1090.0" y="430" text-anchor="middle" class="axis" style="font-weight:700">H200</text>
+<text x="1090.0" y="443" text-anchor="middle" class="axis">ANN 0.24ms · 2133GB/s</text>
+<rect x="1207.0" y="145.8" width="46" height="267.2" rx="3.5" fill="#d95f02" fill-opacity="0.9"/>
+<text x="1230.0" y="129.8" text-anchor="middle" class="val" style="fill:#d95f02">67.8k items/s</text>
+<text x="1230.0" y="141.8" text-anchor="middle" class="axis" style="fill:#d95f02;font-weight:700">(2.19× A100)</text>
+<text x="1230.0" y="430" text-anchor="middle" class="axis" style="font-weight:700">B200</text>
+<text x="1230.0" y="443" text-anchor="middle" class="axis">ANN 0.28ms · 1808GB/s</text>
+<polyline fill="none" stroke="#9b2c2c" stroke-width="2.5" stroke-dasharray="6,3" points="810.0,151.4 950.0,296.7 1090.0,297.3 1230.0,289.0"/>
+<circle cx="810.0" cy="151.4" r="5" fill="#9b2c2c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="810.0" y="141.4" text-anchor="middle" class="val" style="fill:#9b2c2c">B=1: 14.95ms</text>
+<circle cx="950.0" cy="296.7" r="5" fill="#9b2c2c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="950.0" y="286.7" text-anchor="middle" class="val" style="fill:#9b2c2c">B=1: 6.65ms</text>
+<circle cx="1090.0" cy="297.3" r="5" fill="#9b2c2c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1090.0" y="287.3" text-anchor="middle" class="val" style="fill:#9b2c2c">B=1: 6.61ms</text>
+<circle cx="1230.0" cy="289.0" r="5" fill="#9b2c2c" stroke="#ffffff" stroke-width="1.5"/>
+<text x="1230.0" y="279.0" text-anchor="middle" class="val" style="fill:#9b2c2c">B=1: 7.09ms</text>
+<text x="752" y="116" class="leg">Bars: B=1024 QPS (left axis)  |  Dashed Red: B=1 E2E P50 Latency (right axis)</text>
+<text x="680" y="486" text-anchor="middle" class="axis">All measurements verified on dedicated 8-GPU nodes | 390.4M params (6E+6D, d=768, L=32) | 1M-User FP16 GPU Index (488.3 MB) | 14/14 pytest PASSED</text>
+</svg>

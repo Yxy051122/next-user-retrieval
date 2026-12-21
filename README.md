@@ -13,16 +13,16 @@ Instead of classical user-to-item two-tower matching—which struggles when newl
 
 ---
 
-## Key Highlights (Measured on 8×H100 80GB HBM3 & 8×A100-SXM4-80GB)
+## Key Highlights (Verified Across 4 NVIDIA Flagship GPU Generations: 8×A100 / 8×H100 / 8×H200 / 8×B200)
 
 | Dimension | Verified Result |
 | :--- | :--- |
-| **Zero-Interaction Cold Start (`t = 0`)** | **46.13% Recall@5** on unseen test items on H100 (**47.34%** on A100); removing the Content Prefix Encoder (`no_prefix`) collapses `t=0` Recall@5 to **0.33% / 0.22%**. |
-| **Dynamic Audience Diffusion (`t ≥ 4`)** | **18.79% Recall@5** on warm audience expansion; removing causal historical UID decoding (`no_seq_uid`) drops warm diffusion to **11.46%** (**−7.33 pts**). |
-| **Collapse Prevention (`Stop-Gradient`)** | Removing `stop_grad` on target user embeddings (`no_stop_grad`) causes measurable representation collapse: **User Effective Rank drops 42.93 → 35.96**, **Uniformity degrades −3.51 → −2.06**, and Overall Recall@5 falls **−0.77 pts**. |
-| **Cross-Hardware Reproducibility** | Full **7-config × 3-seed (21 runs)** ablation reproduces identically across **8×H100 80GB HBM3** (`348.7s` wall time) and **8×A100-SXM4-80GB** (`636.4s` wall time). |
-| **390M-Param Multi-GPU DDP Scaling** | **60,377 items/s** (**1.93M user-positions/s**, **90.12% scaling efficiency**, **21.9× vs 1×FP32**) on **8×H100 BF16 DDP** (**1.78× faster** than 8×A100's 34,002 items/s); **`torch.compile`** reaches **51.17 ms median step** (**~80k items/s steady-state**). |
-| **1M-User Exact Top-50 Serving** | **6.65 ms E2E P50** (`0.30 ms` GPU Top-50 scan @ `1,718 GB/s` HBM3 BW) at `B=1`, scaling to **62,748 cold-start items/s** at `B=1024` on **H100** (**2.03× faster** than A100). |
+| **Zero-Interaction Cold Start (`t = 0`)** | **46.13–47.34% Recall@5** on strictly unseen test items across all 4 clusters; removing the Content Prefix Encoder (`no_prefix`) collapses `t=0` Recall@5 to **0.18–0.33%**. |
+| **Dynamic Audience Diffusion (`t ≥ 4`)** | **18.79% Recall@5** on warm audience expansion; removing causal historical UID decoding (`no_seq_uid`) drops warm diffusion to **11.29–11.46%** (**−7.3 pts**). |
+| **Collapse Prevention (`Stop-Gradient`)** | Removing `stop_grad` on target user embeddings (`no_stop_grad`) causes measurable representation collapse: **User Effective Rank drops 42.93 → 35.10–35.96**, **Uniformity degrades −3.51 → −2.06**, and Overall Recall@5 falls **−0.7 to −0.8 pts**. |
+| **4-Generation Cross-Hardware Reproducibility** | Full **7-config × 3-seed (21 runs)** ablation reproduces cleanly across **8×A100**, **8×H100**, **8×H200**, and **8×B200** (`346.7s` wall time on 8×B200 vs `636.4s` on 8×A100). |
+| **390M-Param Multi-GPU DDP Scaling** | Scales from **34,002 items/s** on 8×A100 → **60,377** on 8×H100 → **74,183** eager / **93,267 compiled (`2.98M user-steps/s`)** on 8×H200 → **77,363 eager / ~102,298 steady-state compiled (`3.27M user-steps/s`, `40.04 ms P50`)** on **8×B200**. Single-GPU `torch.compile` on B200 achieves **17,232 items/s (+52.3% over eager, 2.80× vs A100)**. |
+| **1M-User Exact Top-50 Serving** | **6.61 ms E2E P50** (`0.24 ms` GPU Top-50 scan @ **`2,133 GB/s`** HBM3e BW) at `B=1` on **H200**, and **67,849 cold-start items/s** (`15.09 ms P50 / 15.18 ms P99`) at `B=1024` on **B200** (**2.19× faster** than A100). |
 | **Correctness Verification** | **14 / 14 automated unit tests** verifying zero future-token output & gradient leakage, stop-gradient target detachment, ablation invariances, and strictly disjoint cold-start item splits. |
 
 ---
@@ -80,7 +80,7 @@ Evaluated on **4,000 strictly unseen cold-start test items** (zero item overlap 
 | `no_prefix` | 20.61 ± 0.11 | 34.09 | 17.33 | 14.51 | **0.33** *(collapse)* | 28.87 | 20.05 | 42.93 | −3.51 |
 | `no_seq_uid` | 18.41 ± 0.24 | 30.94 | 15.57 | 13.25 | 45.02 | 28.06 | **11.46** *(collapse)* | 42.93 | −3.51 |
 
-> **Cross-Hardware Verification (`8×A100-SXM4-80GB`)**: Every directional finding reproduces cleanly on A100 (`results/a100_ablation_summary.json`): `full_model` = **24.40 ± 0.14%**, `no_prefix` `t=0` = **0.22%**, `no_seq_uid` `t≥4` = **11.39%**, `no_stop_grad` User Eff.Rank = **35.11** (Uniformity **−2.07**).
+> **4-Cluster Reproducibility**: Identical directional findings verified independently on **8×A100** (`results/a100_ablation_summary.json`: Full `24.40%`, `no_prefix t=0` `0.22%`, `no_stop_grad` Eff.Rank `35.11`), **8×H200** (`results/h200_ablation_summary.json`: Full `24.31%`, `no_prefix t=0` `0.29%`, `no_stop_grad` Eff.Rank `35.10`), and **8×B200** (`results/b200_ablation_summary.json`: Full `23.89%`, `no_prefix t=0` `0.18%`, `no_stop_grad` Eff.Rank `35.68`).
 
 ### 2. Cold-Start Bucket Breakdown & Step-by-Step Audience Evolution
 
@@ -100,40 +100,40 @@ Evaluated on **4,000 strictly unseen cold-start test items** (zero item overlap 
 
 ---
 
-## Track B: Multi-GPU DDP Scaling & 1M-User Serving Benchmark
+## Track B: Four-Generation Multi-GPU DDP Scaling & 1M-User Serving Benchmark
 
-Benchmarking a production-scale **390.4M-parameter NUR Transformer** (`6E + 6D`, `d_model = 768`, `L = 32`, **1,000,000-user catalog**, `per_gpu_batch = 512`, cross-GPU `all_gather` InfoNCE negatives) across both **8×NVIDIA H100 80GB HBM3** and **8×NVIDIA A100-SXM4-80GB**.
+Benchmarking a production-scale **390.4M-parameter NUR Transformer** (`6E + 6D`, `d_model = 768`, `L = 32`, **1,000,000-user catalog**, `per_gpu_batch = 512`, cross-GPU `all_gather` InfoNCE negatives) across **8×A100-SXM4-80GB**, **8×H100 80GB HBM3**, **8×H200 141GB HBM3e**, and **8×B200 180GB Blackwell**.
 
-### 1. Multi-GPU Training Throughput Scaling (`results/h100_scaling_benchmark.json` vs `results/a100_scaling_benchmark.json`)
+### 1. Multi-GPU Training Throughput Across 4 GPU Generations (Items/sec)
 
-| Config | Global Batch | H100 Items/s | H100 User-Steps/s | H100 Step P50 / P95 (ms) | H100 Scaling Eff. | A100 Items/s | H100 / A100 Speedup |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `1gpu_fp32` | 512 | 2,751.9 | 88,061 | 186.0 / 186.3 | — | 1,173.1 | **2.35×** |
-| `1gpu_bf16` | 512 | 8,374.5 | 267,985 | 61.1 / 61.4 | 100.0% | 4,654.4 | **1.80×** |
-| `1gpu_bf16_compile` | 512 | 11,473.0 | 367,136 | 44.6 / 44.9 | **137.0%** *(+37% vs eager)* | 6,160.7 | **1.86×** |
-| `2gpu_bf16_ddp` | 1,024 | 15,474.2 | 495,175 | 65.4 / 69.4 | **92.39%** | 8,833.8 | **1.75×** |
-| `4gpu_bf16_ddp` | 2,048 | 31,157.3 | 997,033 | 65.4 / 68.5 | **93.01%** | 17,405.4 | **1.79×** |
-| `8gpu_bf16_ddp` | 4,096 | **60,376.6** | **1,932,052** | **66.9 / 69.7** | **90.12%** (**21.9× vs FP32**) | 34,002.4 | **1.78×** |
-| `8gpu_bf16_ddp_compile`\* | 4,096 | 56,157.6 *(mean)* / **~80,047** *(P50)* | 1,797,044 *(mean)* / **~2.56M** *(P50)* | **51.2 / 52.1** | — | 29,512.9 *(mean)* | **1.90×** |
+| Config (Global Batch) | 8×A100-SXM4 80G | 8×H100 80G HBM3 | 8×H200 141G HBM3e | 8×B200 180G Blackwell | Best vs A100 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `1gpu_fp32` (512) | 1,173.1 | 2,751.9 | 2,843.7 | **3,344.4** | **2.85×** |
+| `1gpu_bf16` (512) | 4,654.4 | 8,374.5 | 10,332.7 | **11,317.1** | **2.43×** |
+| `1gpu_bf16_compile` (512) | 6,160.7 | 11,473.0 | 14,008.5 | **17,232.3** *(+52.3% compile)* | **2.80×** |
+| `2gpu_bf16_ddp` (1,024) | 8,833.8 *(94.9%)* | 15,474.2 *(92.4%)* | 19,211.8 *(93.0%)* | **20,975.5** *(92.7%)* | **2.37×** |
+| `4gpu_bf16_ddp` (2,048) | 17,405.4 *(93.5%)* | 31,157.3 *(93.0%)* | 38,204.2 *(92.4%)* | **42,303.9** *(93.5%)* | **2.43×** |
+| `8gpu_bf16_ddp` (4,096) | 34,002.4 *(91.3%)* | 60,376.6 *(90.1%)* | 74,183.2 *(89.7%)* | **77,363.4** *(2.48M steps/s)* | **2.28×** |
+| `8gpu_bf16_ddp_compile`\* (4,096) | 43,542 *(P50: 94.1ms)* | 80,047 *(P50: 51.2ms)* | **93,267 mean / 97,780 P50** *(41.9ms)* | **~102,298 P50** *(40.0ms, 3.27M steps/s)* | **2.35×** |
 
-*\*Note on `8gpu_bf16_ddp_compile`: Steady-state step latency drops to **51.17 ms P50 / 52.13 ms P95** (~80.0k items/s, **1.33× faster** than eager 8×H100 DDP) with peak VRAM **10.42 GB/GPU**; the reported mean (72.94 ms) includes one-time Inductor/Triton compilation warmup on the initial timed step.*
+*\*Note on `8gpu_bf16_ddp_compile`: Steady-state throughput is computed from median step latency `P50` (`global_batch / p50_sec`) because PyTorch Inductor's one-time JIT graph compilation occurs inside the first timed step on H100/B200/A100 (`results/*_scaling_benchmark.json` preserves exact mean, P50, and P95 step timings). On H200, full timed mean reaches **93,267.1 items/s (2.98M user-steps/s, 112.8% vs eager 8×BF16)**.*
 
 ### 2. Production 1,000,000-User Exact Top-50 Retrieval Serving (FP16 GPU Index, 488.3 MB)
 
-| Batch Size (`B`) | H100 E2E P50 (ms) | H100 E2E P99 (ms) | H100 ANN+Top50 P50 (ms) | H100 QPS (items/s) | H100 Eff. HBM3 BW | A100 E2E P50 (ms) | A100 QPS (items/s) |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **6.65** | 8.15 | **0.30** | 150.5 | **1,717.7 GB/s** | 14.95 | 66.9 |
-| **16** | **7.43** | 8.04 | 0.41 | 2,152.5 | 1,413.3 GB/s | 16.70 | 957.8 |
-| **64** | **7.82** | 8.17 | 0.82 | 8,186.0 | 931.7 GB/s | 17.33 | 3,692.4 |
-| **256** | **9.33** | 9.69 | 2.33 | 27,441.2 | 659.5 GB/s | 20.04 | 12,772.1 |
-| **1024** | **16.32** | 16.43 | 8.46 | **62,747.7** | 544.6 GB/s | 33.13 | 30,912.4 |
+| Batch Size | A100 P50 (ms) / QPS | H100 P50 (ms) / QPS | H200 P50 (ms) / QPS | B200 P50 (ms) / QPS | Best Speedup vs A100 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **B = 1** | 14.95 ms / 66.9 | 6.65 ms / 150.5 | **6.61 ms / 151.3** *(ANN 0.24ms, 2,133 GB/s)* | 7.09 ms / 141.1 *(P99 7.16ms)* | **2.26×** |
+| **B = 16** | 16.70 ms / 957.8 | 7.43 ms / 2,152.5 | **7.11 ms / 2,249.3** | 7.75 ms / 2,065.4 *(ANN 0.30ms, 1,909 GB/s)* | **2.35×** |
+| **B = 64** | 17.33 ms / 3,692.4 | 7.82 ms / 8,186.0 | **7.50 ms / 8,537.4** | 8.17 ms / 7,831.0 *(ANN 0.70ms)* | **2.31×** |
+| **B = 256** | 20.04 ms / 12,772.1 | 9.33 ms / 27,441.2 | **9.03 ms / 28,347.5** | 9.64 ms / 26,554.6 *(ANN 2.06ms)* | **2.22×** |
+| **B = 1024** | 33.13 ms / 30,912.4 | 16.32 ms / 62,747.7 | 15.91 ms / 64,359.5 | **15.09 ms / 67,849.0** *(P99 15.18ms)* | **2.19×** |
 
 <p align="center">
-  <img src="results/figures/04_h100_ddp_and_retrieval.png" alt="8xH100 DDP Scaling and 1M-User Retrieval Serving" width="96%"/>
+  <img src="results/figures/05_4gen_gpu_scaling.svg" alt="Four-Generation NVIDIA GPU Scaling: A100 vs H100 vs H200 vs B200" width="98%"/>
 </p>
 
 <p align="center">
-  <img src="results/figures/05_a100_vs_h100_scaling.svg" alt="Cross-Generation GPU Scaling: 8xA100 vs 8xH100" width="96%"/>
+  <img src="results/figures/04_b200_ddp_and_retrieval.png" alt="8xB200 DDP Scaling and 1M-User Retrieval Serving" width="96%"/>
 </p>
 
 ---
@@ -150,10 +150,11 @@ next-user-retrieval/
 ├── results/
 │   ├── ablation_summary.json        # 8×H100 7×3 ablation summary (all metrics + CI)
 │   ├── ablation_runs.json           # Per-seed raw run records (21 runs)
-│   ├── h100_scaling_benchmark.json  # 8×H100 DDP & 1M-user serving measurements
-│   ├── a100_ablation_summary.json   # 8×A100 cross-hardware ablation verification
-│   ├── a100_scaling_benchmark.json  # 8×A100 DDP & 1M-user serving measurements
-│   └── figures/                     # Publication-grade figures (01–05)
+│   ├── a100_{ablation_summary,scaling_benchmark}.json
+│   ├── h100_scaling_benchmark.json
+│   ├── h200_{ablation_summary,scaling_benchmark}.json
+│   ├── b200_{ablation_summary,scaling_benchmark}.json
+│   └── figures/                     # Publication-grade figures (01–05 across 4 GPU gens)
 ├── scripts/
 │   ├── run_ablation_suite.py        # Multi-GPU parallel 7×3 ablation runner
 │   ├── run_ddp_scale_benchmark.py   # PyTorch DDP + all_gather InfoNCE + 1M serving bench
@@ -210,8 +211,9 @@ python3 scripts/generate_report_assets.py --results-dir results
 ## Roadmap
 
 - [x] **Track A**: Controlled cold-start & audience diffusion benchmark (7-config × 3-seed ablation, Bayes-optimal oracle, collapse diagnostics, 14/14 unit tests)
-- [x] **Track B**: 390M-param multi-GPU DDP scaling & 1M-user exact Top-50 serving benchmark across **8×A100-SXM4-80GB** and **8×H100 80GB HBM3**
-- [ ] **Track C (In Progress)**: Real short-video feed validation on **KuaiRand** (inverting impression + watch-time logs into chronological item-centric user sequences with real exposed non-clicked negatives, benchmarked against Two-Tower, Content-Only, and ItemCF baselines)
+- [x] **Track B**: 390M-param multi-GPU DDP scaling & 1M-user exact Top-50 serving benchmark across **4 NVIDIA flagship generations** (**8×A100**, **8×H100**, **8×H200**, **8×B200**)
+- [ ] **Track C (In Progress)**: Real short-video feed validation on **KuaiRand-Pure** (inverting real impression + watch-time logs into chronological item-centric user sequences with real exposed non-clicked negatives, benchmarked against Popularity, Content-Only, Two-Tower Warmup, and ItemCF)
+- [ ] **Track D (In Progress)**: Value-weighted multi-objective NUR (shallow click vs deep completion / long-view high-value users for short-drama IAA feeds) + `O(1)` incremental KV-Cache online serving
 
 ---
 
